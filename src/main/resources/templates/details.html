@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h1>Customer Details</h1>
+<p>Customer: <span th:text="${customer.cusname}"></span></p>
+<p>Address: <span th:text="${customer.address}"></span></p>
+<p>Place: <span th:text="${customer.place}"></span></p>
+<h1>Item Details</h1>
+<p>Item: <span th:text="${item.item_name}"></span></p>
+<p>Manufacturing Date: <span th:text="${item.manu_date}"></span></p>
+<p>Expiry Date: <span th:text="${item.exp_date}"></span></p>
+<p>Tax: <span th:text="${item.tax}"></span></p>
+<p>Discount: <span th:text="${item.discount}"></span></p>
+<p>Price: <span th:text="${item.price}"></span></p>
+<p>Total: <span th:text="${total}"></span></p>
+
+<form action="/save" method="post">
+    <input type="hidden" name="cusid" th:value="${customer.cusid}">
+    <input type="hidden" name="item_id" th:value="${item.item_id}">
+    <button type="submit">Save</button>
+</form>
+</body>
+</html>
